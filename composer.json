@@ -1,0 +1,26 @@
+{
+  "name": "cekta/routing-nikic",
+  "description": "",
+  "type": "library",
+  "require-dev": {
+    "squizlabs/php_codesniffer": "@stable"
+  },
+  "license": "GPL-3.0",
+  "authors": [
+    {
+      "name": "Evgeniy Kuvshinov",
+      "email": "smpl@itmywork.com"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "Cekta\\Routing\\Nikic\\": "src/"
+    }
+  },
+  "require": {
+    "php": ">=8.2",
+    "nikic/fast-route": "1.*",
+    "cekta/routing": "@dev",
+    "psr/container": "^2.0"
+  }
+}
