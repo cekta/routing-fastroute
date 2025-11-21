@@ -1,6 +1,6 @@
 {
-  "name": "cekta/routing-nikic",
-  "description": "",
+  "name": "cekta/routing-fastroute",
+  "description": "adapter https://github.com/nikic/FastRoute to https://github.com/cekta/routing ",
   "type": "library",
   "require-dev": {
     "squizlabs/php_codesniffer": "@stable"
