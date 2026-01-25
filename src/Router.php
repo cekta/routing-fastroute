@@ -57,10 +57,21 @@ class Router
         return $this->route('OPTIONS', $pattern, $handler, $middlewares);
     }
 
+    public function route(string $method, string $pattern, string $handler, array $middlewares): self
+    {
+        $this->routes[] = [
+            'method' => $method,
+            'pattern' => $pattern,
+            'handler' => $handler,
+            'middlewares' => $middlewares,
+        ];
+        return $this;
+    }
+
     public function buildDispatcher(): Dispatcher
     {
         if (empty($this->dispacher)) {
-            $this->dispatcher = \FastRoute\simpleDispatcher(function(\FastRoute\RouteCollector $r) {
+            $this->dispatcher = \FastRoute\simpleDispatcher(function (\FastRoute\RouteCollector $r) {
                 foreach ($this->routes as $route) {
                     $r->addRoute($route['method'], $route['pattern'], [
                         'handler' => $route['handler'],
@@ -112,17 +123,6 @@ class Router
                 ];
         }
         throw new \RuntimeException('dispatch fail');
-    }
-
-    private function route(string $method, string $pattern, string $handler, array $middlewares): self
-    {
-        $this->routes[] = [
-            'method' => $method,
-            'pattern' => $pattern,
-            'handler' => $handler,
-            'middlewares' => $middlewares,
-        ];
-        return $this;
     }
 
 }
